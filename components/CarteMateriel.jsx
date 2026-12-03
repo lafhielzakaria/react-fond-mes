@@ -1,9 +1,16 @@
-import React, { useEffect, useState } from 'react';
-export default function CarteMateriel ({id , nom , categorie}){
-    return(
+import React from 'react';
+
+export default function CarteMateriel({ nom, categorie, mode }) {
+  return (
+    <>
+      {mode === "detaille" ? (
         <>
-        
-        <p>{nom} - {categorie}</p>
+          <p>{nom}</p>
+          <p>{categorie}</p>
         </>
-    )
+      ) : (
+        <p>{nom}</p>
+      )}
+    </>
+  );
 }

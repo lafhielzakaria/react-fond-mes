@@ -1,11 +1,14 @@
-import React, { useEffect, useState } from 'react';
-import getMateriels from '../api/materiels'
+import React, { useEffect, useState, useContext } from 'react';
+import getMateriels from '../api/materiels';
 import CarteMateriel from '../components/CarteMateriel';
+import { MaterielContext } from './App.jsx';
+
 const source = '/materiels.json';
 
 export default function Catalogue() {
   const [materiels, setMateriels] = useState(null);
   const [input, setInput] = useState("");
+  const { mode, setMode } = useContext(MaterielContext);
 
   useEffect(() => {
     getMateriels()
@@ -25,13 +28,15 @@ export default function Catalogue() {
         value={input}
         onChange={(e) => setInput(e.target.value)}
       />
-
+      <button onClick={() => setMode('compact')}>compact mode</button>
+      <button onClick={() => setMode('detaille')}>détaillé mode</button>
       {filteredMateriels?.map(materiel => (
         <CarteMateriel
           key={materiel.id}
           id={materiel.id}
           nom={materiel.nom}
           categorie={materiel.categorie}
+          mode={mode}
         />
       ))}
 
